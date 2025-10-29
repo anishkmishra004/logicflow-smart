@@ -1,6 +1,6 @@
 import { Handle, Position, NodeProps } from "reactflow";
 import { Card } from "@/components/ui/card";
-import { Play, Zap, GitBranch, Mail, Database, FileText } from "lucide-react";
+import { Play, Zap, GitBranch, Mail, Database, FileText, Globe, Timer } from "lucide-react";
 
 const iconMap = {
   play: Play,
@@ -9,10 +9,13 @@ const iconMap = {
   mail: Mail,
   database: Database,
   file: FileText,
+  globe: Globe,
+  timer: Timer,
 };
 
 export const CustomNode = ({ data }: NodeProps) => {
   const Icon = iconMap[data.icon as keyof typeof iconMap] || Zap;
+  const hasConfig = data.config && Object.keys(data.config).length > 0;
   
   const getColorClass = () => {
     switch (data.type) {
@@ -28,7 +31,7 @@ export const CustomNode = ({ data }: NodeProps) => {
   };
 
   return (
-    <Card className={`px-4 py-3 min-w-[180px] ${getColorClass()} shadow-md`}>
+    <Card className={`px-4 py-3 min-w-[180px] ${getColorClass()} shadow-md ${hasConfig ? 'ring-2 ring-success/50' : ''}`}>
       <Handle type="target" position={Position.Top} className="w-3 h-3" />
       <div className="flex items-center gap-3">
         <div className={`p-2 rounded-lg ${
@@ -40,7 +43,10 @@ export const CustomNode = ({ data }: NodeProps) => {
           <Icon className="w-4 h-4" />
         </div>
         <div className="flex-1">
-          <div className="font-medium text-sm text-foreground">{data.label}</div>
+          <div className="font-medium text-sm text-foreground flex items-center gap-2">
+            {data.label}
+            {hasConfig && <span className="text-[10px] text-success">✓</span>}
+          </div>
           <div className="text-xs text-muted-foreground capitalize">{data.type}</div>
         </div>
       </div>

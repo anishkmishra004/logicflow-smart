@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { X, Play, Mail, Database, FileText, GitBranch, Zap } from "lucide-react";
+import { X, Play, Mail, Database, FileText, GitBranch, Zap, Globe, Timer } from "lucide-react";
 
 type NodePaletteProps = {
   onAddNode: (type: string, label: string, icon: string) => void;
@@ -13,7 +13,9 @@ const nodeTemplates = [
   { type: "action", label: "Send Email", icon: "mail", category: "Actions" },
   { type: "action", label: "Update Database", icon: "database", category: "Actions" },
   { type: "action", label: "Generate Report", icon: "file", category: "Actions" },
+  { type: "action", label: "Webhook", icon: "globe", category: "Actions" },
   { type: "action", label: "API Call", icon: "zap", category: "Actions" },
+  { type: "action", label: "Delay", icon: "timer", category: "Actions" },
   { type: "condition", label: "If/Else", icon: "branch", category: "Logic" },
 ];
 
@@ -24,6 +26,8 @@ const iconMap = {
   file: FileText,
   branch: GitBranch,
   zap: Zap,
+  globe: Globe,
+  timer: Timer,
 };
 
 export const NodePalette = ({ onAddNode, onClose }: NodePaletteProps) => {

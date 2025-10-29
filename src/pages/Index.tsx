@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { WorkflowList } from "@/components/WorkflowList";
 import { WorkflowCanvas } from "@/components/WorkflowCanvas";
 import { ExecutionPanel } from "@/components/ExecutionPanel";
+import { WorkflowExecution } from "@/lib/workflowExecutor";
 
 export type Workflow = {
   id: string;
@@ -37,6 +38,7 @@ const Index = () => {
   
   const [selectedWorkflow, setSelectedWorkflow] = useState<string | null>(null);
   const [showCanvas, setShowCanvas] = useState(false);
+  const [currentExecution, setCurrentExecution] = useState<WorkflowExecution | null>(null);
 
   const handleNewWorkflow = () => {
     const newWorkflow: Workflow = {
@@ -98,10 +100,16 @@ const Index = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
               <div className="lg:col-span-3">
-                <WorkflowCanvas workflowId={selectedWorkflow || ""} />
+                <WorkflowCanvas 
+                  workflowId={selectedWorkflow || ""} 
+                  onExecutionUpdate={setCurrentExecution}
+                />
               </div>
               <div className="lg:col-span-1">
-                <ExecutionPanel workflowId={selectedWorkflow || ""} />
+                <ExecutionPanel 
+                  workflowId={selectedWorkflow || ""}
+                  currentExecution={currentExecution}
+                />
               </div>
             </div>
           </div>
